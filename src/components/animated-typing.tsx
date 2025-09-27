@@ -16,7 +16,7 @@ function AnimatedTyping({ themeMode }: AnimatedTypingProps) {
     >
       <TypeAnimation
         sequence={[
-          "SENIOR FRONT-END DEVELOPER", // Types 'One'
+          "SENIOR SOFTWARE ENGINEER", // Types 'One'
           2000, // Waits 2s
           "TEAM LEAD", // Deletes 'One' and types 'Two'
           3000, // Waits 3s
