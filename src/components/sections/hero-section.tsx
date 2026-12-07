@@ -1,14 +1,16 @@
 import { Box, Button, Flex, Heading, HStack, SimpleGrid, Text } from "@chakra-ui/react";
 import { profile } from "@/data/profile";
 import CareerBoard from "../career-board";
+import HeroBackdrop from "../hero-backdrop";
 import Container from "../common/container";
 import Reveal from "../common/reveal";
 import StatsStrip from "../stats-strip";
 
 function HeroSection() {
   return (
-    <Box as="section" id="top" position="relative" pt={{ base: 8, md: 14, xl: 20 }} pb={{ base: 16, md: 24 }}>
-      <Container position="relative">
+    <Box as="section" id="top" position="relative" pt={{ base: "100px", md: "124px", xl: "148px" }} pb={{ base: 16, md: 24 }}>
+      <HeroBackdrop />
+      <Container position="relative" zIndex={1}>
         <SimpleGrid
           columns={{ base: 1, lg: 2 }}
           spacing={{ base: 12, lg: 16 }}

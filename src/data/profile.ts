@@ -142,7 +142,7 @@ export const experience: Experience[] = [
   {
     role: "Software Engineer",
     company: "Myrkle",
-    url: "https://www.myrkle.app/",
+    url: "https://myrkle.app/",
     location: "Lagos, Nigeria · Remote",
     start: "May 2020",
     end: "Feb 2023",
@@ -229,7 +229,7 @@ export const projects: Project[] = [
       "Node.js / Express APIs with JWT authentication",
     ],
     tech: ["React", "Redux", "Node.js", "Express", "XRP Ledger"],
-    url: "https://www.myrkle.app/",
+    url: "https://myrkle.app/",
     videos: [],
     images: [myrkleLanding, myrkleSelectProvider, myrkleWallet, myrkleTxn, myrkleTerminal, myrkleExchange, myrkleSettings],
   },
