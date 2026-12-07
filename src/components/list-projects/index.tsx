@@ -1,18 +1,36 @@
-import { SimpleGrid } from '@chakra-ui/react'
-import ProjectCard from './project-card'
-import useGetThemeMode from '@/hooks/use-get-theme-mode';
-import { projectsData } from './projects-data';
+import { Grid } from "@chakra-ui/react";
+import { projects } from "@/data/profile";
+import Reveal from "../common/reveal";
+import ArchivedProjects from "./archived-projects";
+import ProjectCard from "./project-card";
 
+/**
+ * The first project is a full-width tile (image beside text on desktop), the
+ * next two sit side by side under it. Early work lives in a collapsible
+ * "time capsule" underneath.
+ */
 function ListProjects() {
-  const { themeMode } = useGetThemeMode();
+  const [lead, ...rest] = projects;
 
   return (
-    <SimpleGrid columns={[1, null, 2, null, 3]} spacing={12}>
-      {projectsData.map((project, i) => (
-        <ProjectCard key={i} themeMode={themeMode} project={project} shouldStandOut={i === 0} />
-      ))}
-    </SimpleGrid>
-  )
+    <>
+      <Grid
+        templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }}
+        gap={{ base: 5, md: 6 }}
+      >
+        <Reveal gridColumn={{ md: "span 2" }} display="flex">
+          <ProjectCard project={lead} large />
+        </Reveal>
+        {rest.map((project, i) => (
+          <Reveal key={project.name} delay={0.06 * (i + 1)} display="flex">
+            <ProjectCard project={project} />
+          </Reveal>
+        ))}
+      </Grid>
+
+      <ArchivedProjects />
+    </>
+  );
 }
 
-export default ListProjects
+export default ListProjects;

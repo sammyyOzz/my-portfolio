@@ -1,35 +1,63 @@
-* {
-  margin: 0px;
+*,
+*::before,
+*::after {
+  margin: 0;
   box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keep anchored sections clear of the sticky navbar. */
+section[id] {
+  scroll-margin-top: 88px;
 }
 
 img {
   object-fit: cover;
 }
 
-.section {
-  max-width: 1920px;
-  margin-left: auto;
-  margin-right: auto;
+/* ---------- Theme switch ---------- */
+
+/* View Transitions: the toggle drives a circular reveal on the new snapshot. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
 }
 
-.hero {
-  height: auto;
-  min-height: 800px;
-  padding-top: 5vh;
-  padding-bottom: 5vh;
+/* Fallback for browsers without View Transitions: a short colour cross-fade. */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, fill 220ms ease !important;
 }
 
-/* timeline toolbar */
-/* .ToolbarWrapper-sc-cif21b-6 {
-  display: none !important;
-} */
+/* ---------- Decorative ---------- */
 
-@media (max-width: 1920px) {
-  .hero {
-    height: 100dvh;
-    padding-top: 10vh;
-    padding-bottom: 10vh;
+@keyframes ping {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
+}
+
+.project-cover {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[role="group"]:hover .project-cover {
+  transform: scale(1.03);
 }

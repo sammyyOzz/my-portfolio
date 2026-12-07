@@ -1,87 +1,75 @@
-import useGetThemeMode from "@/hooks/use-get-theme-mode";
-import { Box, SimpleGrid, VStack, Wrap, WrapItem } from "@chakra-ui/react";
-import { Text } from "../ui";
-import JavascriptIcon from "@/icons/javascript";
-import HtmlIcon from "@/icons/html";
-import CssIcon from "@/icons/css";
-import ReactIcon from "@/icons/react";
-import NextjsIcon from "@/icons/nextjs";
-import NodejsIcon from "@/icons/nodejs";
-import NpmIcon from "@/icons/npm";
-import DatabaseIcon from "@/icons/database";
-import TailwindIcon from "@/icons/tailwind";
-import FirebaseIcon from "@/icons/firebase";
-import DockerIcon from "@/icons/docker";
-import DisplayLottie from "../display-lottie";
-import buildLottie from "@/assets/lottie/build.json";
-
-const skills = [
-  { Icon: HtmlIcon, name: "HTML 5" },
-  { Icon: CssIcon, name: "CSS 3" },
-  { Icon: JavascriptIcon, name: "JavaScript" },
-  { Icon: ReactIcon, name: "React" },
-  { Icon: NextjsIcon, name: "Next JS" },
-  { Icon: NodejsIcon, name: "Node JS" },
-  { Icon: NpmIcon, name: "npm" },
-  { Icon: DatabaseIcon, name: "SQL" },
-  { Icon: TailwindIcon, name: "Tailwind" },
-  { Icon: FirebaseIcon, name: "Firebase" },
-  { Icon: DockerIcon, name: "Docker" },
-];
+import { Box, Flex, Grid, Text } from "@chakra-ui/react";
+import { skillGroups } from "@/data/profile";
+import Chip from "../common/chip";
+import Container from "../common/container";
+import Reveal from "../common/reveal";
+import SectionHeading from "../common/section-heading";
 
 function SkillsSection() {
-  const { themeMode } = useGetThemeMode();
-
   return (
-    <Box
-      id="skills"
-      py={35}
-      px={8}
-      className="section"
-    >
-      <Text
-        textAlign="center"
-        fontWeight="bold"
-        fontSize={["4xl", null, null, null, "6xl"]}
-        mb={6}
-        color={themeMode === "light" ? "#000000" : "#ffffff"}
-        textTransform="uppercase"
-      >
-        Skills
-      </Text>
-
-      <SimpleGrid columns={[1, null, null, 2]} alignItems="center" gap={10}>
-        <Box>
-          <DisplayLottie animationData={buildLottie} />
-        </Box>
-
-        <Wrap justify="center" spacing="30px">
-          {skills.map((skill, i) => (
-            <WrapItem key={i}>
-              <VStack
-                _hover={{
-                  "*": {
-                    color: "#163deb",
-                  },
-                }}
-              >
-                {
-                  <skill.Icon
-                    fontSize="7xl"
-                    color={themeMode === "light" ? "#5c5959" : "#d3d0d0"}
-                  />
+    <Box as="section" id="skills" py={{ base: 20, md: 28 }}>
+      <Container>
+        <SectionHeading
+          eyebrow="toolbox"
+          title="Skills & stack"
+          description="Full-stack depth with a focus on production AI: retrieval, agents, evaluation and observability."
+        />
+        <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }} gap={5}>
+          {skillGroups.map((group, i) => (
+            <Reveal
+              key={group.name}
+              delay={i * 0.05}
+              gridColumn={group.featured ? { md: "span 2", lg: "span 4" } : undefined}
+            >
+              <Box
+                h="100%"
+                p={{ base: 5, md: 6 }}
+                rounded="2xl"
+                border="1px solid"
+                borderColor={group.featured ? "transparent" : "border"}
+                bg={group.featured ? "accent.soft" : "surface"}
+                position="relative"
+                overflow="hidden"
+                sx={
+                  group.featured
+                    ? {
+                        background:
+                          "linear-gradient(var(--chakra-colors-surface), var(--chakra-colors-surface)) padding-box, linear-gradient(120deg, #6366f1, #06b6d4) border-box",
+                      }
+                    : undefined
                 }
-                <Text
-                  fontSize="2xs"
-                  color={themeMode === "light" ? "#000000" : "#ffffff"}
-                >
-                  {skill.name}
-                </Text>
-              </VStack>
-            </WrapItem>
+              >
+                <Flex align="center" justify="space-between" mb={4}>
+                  <Text fontWeight="700" fontSize={group.featured ? "xl" : "md"}>
+                    {group.name}
+                  </Text>
+                  {group.featured && (
+                    <Text fontFamily="mono" fontSize="xs" color="accent">
+                      primary focus
+                    </Text>
+                  )}
+                </Flex>
+                <Flex gap={2} wrap="wrap">
+                  {group.items.map((item) => (
+                    <Chip
+                      key={item}
+                      fontSize={group.featured ? "sm" : "xs"}
+                      px={group.featured ? 3 : 2.5}
+                      py={group.featured ? 1.5 : 1}
+                      bg="bg"
+                      color={group.featured ? "fg" : "fg.muted"}
+                      transition="border-color 150ms, color 150ms"
+                      _hover={{ borderColor: "accent", color: "accent" }}
+                    >
+                      {item}
+                    </Chip>
+                  ))}
+                </Flex>
+              </Box>
+            </Reveal>
           ))}
-        </Wrap>
-      </SimpleGrid>
+        </Grid>
+      </Container>
     </Box>
   );
 }

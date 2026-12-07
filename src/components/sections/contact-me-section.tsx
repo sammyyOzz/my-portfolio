@@ -1,65 +1,114 @@
-import { Box, Flex, IconButton, SimpleGrid, Wrap, WrapItem } from '@chakra-ui/react'
-import React from 'react'
-import { Text } from '../ui'
-import useGetThemeMode from '@/hooks/use-get-theme-mode';
-import Image from 'next/image';
-import me from "@/assets/images/me.jpeg"
-import LinkedInIcon from '@/icons/linked-in';
-import StackOverflowIcon from '@/icons/stack-overflow';
-import GithubIcon from '@/icons/github';
-import MailIcon from '@/icons/mail';
-import XIcon from '@/icons/x';
+import Image from "next/image";
+import { Box, Button, Flex, Heading, HStack, IconButton, Text } from "@chakra-ui/react";
+import me from "@/assets/images/me.jpeg";
+import { profile } from "@/data/profile";
+import GithubIcon from "@/icons/github";
+import LinkedInIcon from "@/icons/linked-in";
+import StackOverflowIcon from "@/icons/stack-overflow";
+import XIcon from "@/icons/x";
+import Container from "../common/container";
+import Reveal from "../common/reveal";
 
 const socials = [
-  { Icon: GithubIcon, link: "https://github.com/sammyyOzz", bg: "#333333" },
-  { Icon: MailIcon, link: "mailto:sammyoziegbe@gmail.com", bg: "#ea4335" },
-  { Icon: LinkedInIcon, link: "https://www.linkedin.com/in/samuel-oziegbe-1a7517155/", bg: "#0e76a8" },
-  { Icon: XIcon, link: "https://x.com/Sammyy_Oz", bg: "#000000" },
-  { Icon: StackOverflowIcon, link: "https://stackoverflow.com/users/13772305/samuel-oziegbe", bg: "#f48024" },
-]
+  { Icon: LinkedInIcon, href: profile.socials.linkedin, label: "LinkedIn" },
+  { Icon: GithubIcon, href: profile.socials.github, label: "GitHub" },
+  { Icon: XIcon, href: profile.socials.x, label: "X (Twitter)" },
+  { Icon: StackOverflowIcon, href: profile.socials.stackoverflow, label: "Stack Overflow" },
+];
 
 function ContactMeSection() {
-  const { themeMode } = useGetThemeMode();
-
   return (
-    <Box
-      id="contact-me"
-      py={35}
-      px={8}
-      className="section"
-    >
-      <Text
-        textAlign="center"
-        fontWeight="bold"
-        fontSize={["4xl", null, null, null, "6xl"]}
-        mb={6}
-        color={themeMode === "light" ? "#000000" : "#ffffff"}
-        textTransform="uppercase"
-      >
-        contact me
-      </Text>
-      <SimpleGrid columns={[1, null, null, 2]} w={["100%", null, null, "70%"]} mx="auto" gap={8}>
-        <Flex justify="center">
-          <Image src={me} alt="" style={{ borderRadius: "10px", aspectRatio: 1, border: `5px solid ${themeMode === "light" ? "#000000" : "#ffffff"}` }} />
-        </Flex>
-        <Flex direction="column" gap={10}>
-          <Box>
-            <Text mb={4} fontSize="2xl" fontWeight="bold" color={themeMode === "light" ? "#000000" : "#ffffff"}>Hey there, feel free to reach out to me</Text>
-            <Text color={themeMode === "light" ? "#000000" : "#ffffff"}>If you want to discuss a project or just say hi, do not hesitate</Text>
+    <Box as="section" id="contact" py={{ base: 20, md: 28 }}>
+      <Container>
+        <Reveal>
+          <Box
+            position="relative"
+            overflow="hidden"
+            rounded="3xl"
+            p={{ base: 8, md: 14 }}
+            border="1px solid"
+            borderColor="border"
+            bg="surface"
+            textAlign="center"
+          >
+            <Box
+              position="absolute"
+              inset={0}
+              bgGradient="radial(circle at 50% 0%, accent.soft, transparent 70%)"
+              pointerEvents="none"
+              aria-hidden
+            />
+            <Box position="relative">
+              <Box mx="auto" w="88px" h="88px" rounded="full" overflow="hidden" mb={6} border="3px solid" borderColor="accent" boxShadow="0 0 0 6px var(--chakra-colors-accent-soft)">
+                <Image src={me} alt={`Photo of ${profile.name}`} width={88} height={88} placeholder="blur" />
+              </Box>
+              <Text fontFamily="mono" fontSize="sm" color="accent" mb={3}>
+                your move
+              </Text>
+              <Heading as="h2" fontSize={{ base: "3xl", md: "5xl" }} fontWeight="800" letterSpacing="-0.03em" lineHeight="1.1">
+                Let&apos;s build something useful together.
+              </Heading>
+              <Text mt={5} color="fg.muted" fontSize={{ base: "md", md: "lg" }} maxW="xl" mx="auto">
+                Hiring for a full-stack or AI role, or building something that needs both? I&apos;d love to hear about it.
+              </Text>
+
+              <Flex mt={9} gap={3} justify="center" wrap="wrap">
+                <Button
+                  as="a"
+                  href={`mailto:${profile.email}`}
+                  size="lg"
+                  rounded="full"
+                  bg="fg"
+                  color="bg"
+                  _hover={{ bg: "accent", color: "white" }}
+                  maxW="100%"
+                  px={{ base: 6, md: 8 }}
+                >
+                  <Text as="span" display={{ base: "inline", sm: "none" }}>Email me</Text>
+                  <Text as="span" display={{ base: "none", sm: "inline" }}>{profile.email}</Text>
+                </Button>
+                {profile.resumeUrl && (
+                  <Button
+                    as="a"
+                    href={profile.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="lg"
+                    rounded="full"
+                    px={8}
+                    variant="outline"
+                    borderColor="border.strong"
+                    color="fg"
+                    _hover={{ bg: "accent.soft", borderColor: "accent" }}
+                  >
+                    Resume ↗
+                  </Button>
+                )}
+              </Flex>
+
+              <HStack mt={8} spacing={2} justify="center">
+                {socials.map(({ Icon, href, label }) => (
+                  <IconButton
+                    key={label}
+                    as="a"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    variant="ghost"
+                    rounded="full"
+                    color="fg.muted"
+                    _hover={{ color: "accent", bg: "accent.soft" }}
+                    icon={<Icon boxSize={5} />}
+                  />
+                ))}
+              </HStack>
+            </Box>
           </Box>
-          <Wrap spacing={10}>
-            {socials.map((social, i) => (
-              <WrapItem key={i}>
-                <IconButton as="a" href={social.link} target="_blank" aria-label="" isRound bg={social.bg} size="lg" _hover={{ bg: social.bg, opacity: 0.5 }}>
-                  <social.Icon color="#ffffff" fontSize="2xl" />
-                </IconButton>
-              </WrapItem>
-            ))}
-          </Wrap>
-        </Flex>
-      </SimpleGrid>
+        </Reveal>
+      </Container>
     </Box>
-  )
+  );
 }
 
-export default ContactMeSection
+export default ContactMeSection;
