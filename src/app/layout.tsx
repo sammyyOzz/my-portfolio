@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { ColorModeScript } from "@chakra-ui/react";
 import "./globals.css";
 import Providers from "./providers";
 import { inter, jetbrainsMono } from "./fonts";
-import { theme } from "@/theme";
 import { profile } from "@/data/profile";
+import { themeInitScript } from "@/lib/theme-preference";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 const description = `${profile.title}. ${profile.tagline}`;
@@ -62,8 +61,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
-        {/* Applies the saved color mode before first paint, so there is no flash. */}
-        <ColorModeScript initialColorMode={theme.config.initialColorMode} />
+        {/* Applies the saved theme, or the device setting, before first paint so there is no flash. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

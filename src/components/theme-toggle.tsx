@@ -2,9 +2,11 @@
 
 import { IconButton, useColorMode } from "@chakra-ui/react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useEffect } from "react";
 import { flushSync } from "react-dom";
 import MoonIcon from "@/icons/moon";
 import SunIcon from "@/icons/sun";
+import { getSavedThemePreference, saveThemePreference } from "@/lib/theme-preference";
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (cb: () => void) => { ready: Promise<void> };
@@ -17,8 +19,25 @@ type ViewTransitionDocument = Document & {
  * where View Transitions aren't supported, or not at all with reduced motion.
  */
 function ThemeToggle() {
-  const { colorMode, toggleColorMode } = useColorMode();
+  const { colorMode, setColorMode } = useColorMode();
   const isDark = colorMode === "dark";
+
+  // No saved choice yet: keep following the device setting if it changes.
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => {
+      if (!getSavedThemePreference()) setColorMode(query.matches ? "dark" : "light");
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, [setColorMode]);
+
+  // A click is an explicit choice: apply it and remember it for next time.
+  const toggleColorMode = () => {
+    const next = isDark ? "light" : "dark";
+    saveThemePreference(next);
+    setColorMode(next);
+  };
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     const doc = document as ViewTransitionDocument;

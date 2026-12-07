@@ -1,7 +1,8 @@
 import { extendTheme, type ThemeConfig } from "@chakra-ui/react";
 
 const config: ThemeConfig = {
-  initialColorMode: "dark",
+  // Follow the device setting until the visitor picks a theme (see lib/theme-preference.ts).
+  initialColorMode: "system",
   useSystemColorMode: false,
   // We animate the switch ourselves (see theme-toggle.tsx).
   disableTransitionOnChange: true,
