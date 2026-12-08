@@ -143,7 +143,7 @@ function SiteNav() {
                   display={{ base: "none", sm: "inline-flex" }}
                   _hover={{ bg: "accent.soft", borderColor: "accent" }}
                 >
-                  Resume
+                  My Resumé
                 </Button>
               )}
               <ThemeToggle />
@@ -216,7 +216,7 @@ function SiteNav() {
                   fontWeight="500"
                   color="fg"
                 >
-                  Resume ↗
+                  My Resumé ↗
                 </Link>
               )}
             </Stack>

@@ -101,7 +101,7 @@ function HeroSection() {
                   _hover={{ borderColor: "fg" }}
                   flex={{ base: 1, sm: "initial" }}
                 >
-                  {profile.resumeUrl ? "Resume ↗" : "Get in touch"}
+                  {profile.resumeUrl ? "My Resumé ↗" : "Get in touch"}
                 </Button>
               </Flex>
             </Reveal>

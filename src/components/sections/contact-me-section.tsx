@@ -81,7 +81,7 @@ function ContactMeSection() {
                     color="fg"
                     _hover={{ bg: "accent.soft", borderColor: "accent" }}
                   >
-                    Resume ↗
+                    My Resumé ↗
                   </Button>
                 )}
               </Flex>
