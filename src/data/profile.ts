@@ -20,6 +20,8 @@ export const profile = {
     "Full-stack engineer since 2018, now building AI features people actually use: search over company data, assistants that cite their sources, and the interfaces around them.",
   summary:
     "8+ years building web applications and AI-powered products: retrieval-augmented generation, intelligent search, data ingestion pipelines and AI-driven user experiences, taken from architecture through deployment and monitoring.",
+  /** Public address of the site. NEXT_PUBLIC_SITE_URL overrides it, e.g. for a preview deploy. */
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://samueloziegbe.com").replace(/\/$/, ""),
   location: "Lagos, Nigeria",
   openToWork: true,
   email: "sammyoziegbe@gmail.com",

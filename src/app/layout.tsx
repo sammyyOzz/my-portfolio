@@ -5,11 +5,11 @@ import { inter, jetbrainsMono } from "./fonts";
 import { profile } from "@/data/profile";
 import { themeInitScript } from "@/lib/theme-preference";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 const description = `${profile.title}. ${profile.tagline}`;
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(profile.siteUrl),
+  alternates: { canonical: "/" },
   title: `${profile.name} | ${profile.title}`,
   description,
   keywords: [
@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name }],
   openGraph: {
     type: "profile",
+    url: "/",
     title: `${profile.name} | ${profile.title}`,
     description,
     siteName: profile.name,
@@ -52,7 +53,7 @@ const personJsonLd = {
   name: profile.name,
   jobTitle: profile.title,
   email: `mailto:${profile.email}`,
-  ...(siteUrl ? { url: siteUrl } : {}),
+  url: profile.siteUrl,
   sameAs: Object.values(profile.socials),
   knowsAbout: ["Large Language Models", "Retrieval-Augmented Generation", "AI Agents", "React", "Next.js", "Node.js", "Python"],
 };
