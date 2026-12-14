@@ -1,4 +1,6 @@
 import type { StaticImageData } from "next/image";
+import enterpriseKnowledgeEval from "@/assets/images/enterprise-knowledge-eval.png";
+import enterpriseKnowledgeIngestion from "@/assets/images/enterprise-knowledge-ingestion.png";
 import chessTutorHero from "@/assets/images/chess-tutor-hero.png";
 import chessTutorVoiceMode from "@/assets/images/chess-tutor-voice-mode.png";
 import onedocLanding from "@/assets/images/onedoc-landing.png";
@@ -17,7 +19,7 @@ export const profile = {
   name: "Samuel Oziegbe",
   title: "Senior Full-Stack AI Engineer",
   tagline:
-    "Full-stack engineer since 2018, now building AI features people actually use: search over company data, assistants that cite their sources, and the interfaces around them.",
+    "Full-stack engineer since 2018, now building AI features people actually use: search over company data, assistants that cite their sources, the evaluations that show they can be trusted, and the interfaces around them.",
   summary:
     "8+ years building web applications and AI-powered products: retrieval-augmented generation, intelligent search, data ingestion pipelines and AI-driven user experiences, taken from architecture through deployment and monitoring.",
   /** Public address of the site. NEXT_PUBLIC_SITE_URL overrides it, e.g. for a preview deploy. */
@@ -45,8 +47,8 @@ export const navLinks = [
 export const stats = [
   { value: 8, suffix: "+", label: "Years shipping production software" },
   { value: 8, suffix: "", label: "Engineers led on a logistics platform" },
-  { value: 50, prefix: "~", suffix: "%", label: "Faster perceived AI generation via streaming" },
-  { value: 30, prefix: "~", suffix: "%", label: "Shorter deploy times after CI/CD work" },
+  { value: 90, prefix: "$", suffix: "k+", label: "Saved yearly in licenses by shipping Quantum CRM on time" },
+  { value: 200, suffix: "%", label: "Faster perceived AI generation via streaming" },
 ];
 
 export const skillGroups = [
@@ -65,12 +67,17 @@ export const skillGroups = [
       "Prompt Engineering",
       "Embeddings",
       "Vector Search",
+      "PyTorch",
+      "LLM Evaluation",
+      "LLM-as-Judge",
+      "DeepEval",
+      "RAGAS",
       "LangSmith",
     ],
   },
   { name: "Frontend", items: ["React", "Next.js", "TypeScript", "HTML", "CSS", "Tailwind CSS", "Shadcn UI"] },
-  { name: "Backend", items: ["Node.js", "Express.js", "NestJS", "FastAPI", "Python"] },
-  { name: "Search & Data", items: ["Azure AI Search", "Pinecone", "Qdrant", "PostgreSQL", "MongoDB", "SQL"] },
+  { name: "Backend", items: ["Node.js", "Express.js", "NestJS", "FastAPI", "Python", "Celery"] },
+  { name: "Search & Data", items: ["Azure AI Search", "pgvector", "Pinecone", "Qdrant", "PostgreSQL", "MongoDB", "SQL"] },
   { name: "Cloud & DevOps", items: ["Microsoft Azure", "AWS", "Docker", "GitHub Actions", "CI/CD", "Redis"] },
 ];
 
@@ -104,11 +111,14 @@ export const experience: Experience[] = [
     start: "Jul 2026",
     end: "Present",
     highlights: [
-      "Building AI-powered Search and Ask AI for Quantum CRM, an enterprise platform replacing Microsoft Dynamics 365, so users can query CRM data in natural language.",
+      "Lead engineer on Quantum CRM, an enterprise platform replacing Microsoft Dynamics 365. Delivering it on schedule meant the company did not have to renew a large number of licenses, saving over $90,000 a year.",
+      "Building Account Intel: an AI feature that scans news about customer accounts on a schedule and surfaces sales opportunities, with every insight citing its source articles.",
+      "Built its LLM evaluation pipeline (DeepEval, Vitest, GPT-4.1 as judge): 1.00 summary faithfulness and 0.93 company-match precision on a 31-article test set, and it caught a prompt-injection flaw before the pilot.",
+      "Building AI-powered Search and Ask AI for Quantum CRM so users can query CRM data in natural language.",
       "Designing RAG with Azure AI Search, Azure OpenAI, embeddings and vector search.",
       "Building ingestion pipelines on Azure Blob Storage and Azure AI Search to process and index CRM data for retrieval.",
     ],
-    tech: ["Azure OpenAI", "Azure AI Search", "RAG", "Embeddings", "Vector Search", "Blob Storage"],
+    tech: ["Azure OpenAI", "Azure AI Search", "RAG", "DeepEval", "Vitest", "Embeddings", "Vector Search", "Blob Storage"],
   },
   {
     role: "AI Engineer (Full Stack)",
@@ -120,11 +130,11 @@ export const experience: Experience[] = [
     end: "Jul 2026",
     highlights: [
       "Built a Canva-style AI design and presentation platform: drag-and-drop editor, rich-text editing, templates and AI-assisted content creation.",
-      "Implemented streaming AI responses, improving perceived generation speed by ~50%.",
+      "Implemented streaming AI responses, improving perceived generation speed by 200%.",
       "Integrated OpenAI + LangChain conversational editing, LangSmith tracing, and ElevenLabs text-to-speech for audiobook-style output.",
-      "Built Puppeteer rendering workflows and contributed AWS CI/CD improvements that cut deployment time by ~30%.",
+      "Built Puppeteer rendering workflows and contributed Azure CI/CD improvements that cut deployment time by ~30%.",
     ],
-    tech: ["OpenAI", "LangChain", "LangSmith", "ElevenLabs", "React", "TypeScript", "Puppeteer", "AWS"],
+    tech: ["OpenAI", "LangChain", "LangSmith", "ElevenLabs", "React", "TypeScript", "Puppeteer", "Azure"],
   },
   {
     role: "Senior Software Engineer (Contract)",
@@ -177,16 +187,37 @@ export type Project = {
   highlights: string[];
   tech: string[];
   url?: string;
+  repoUrl?: string;
   articleUrl?: string;
   rebrand?: Rebrand;
+  /** Rendered as a full-width tile (image beside the text on desktop). */
+  large?: boolean;
   videos: string[];
   images: StaticImageData[];
   /** CSS object-position for the cover image. */
   coverPosition?: string;
 };
 
-/** The headline projects. The first one is rendered as the large bento tile. */
+/** The headline projects. `large` ones get a full-width tile; the rest sit two per row. */
 export const projects: Project[] = [
+  {
+    name: "Enterprise Knowledge",
+    kind: "Personal project · AI evaluation",
+    description:
+      "Ask questions about company documents and get answers that cite the passage they came from, or a plain \"the documents don't say\" when they don't. The real point: proving the answers can be trusted. Every retrieval and prompt change was scored before it shipped.",
+    highlights: [
+      "0.97 answer correctness on a held-out test set written blind to the system, up from 0.91",
+      "LLM judge (GPT-4.1) cross-checked with RAGAS and Gemini: 71 of 73 verdicts agree",
+      "Changes that didn't hold up on held-out data, like hybrid search, were reverted",
+      "Syncs web pages, Google Drive, Notion and Confluence; streams cited answers over SSE",
+    ],
+    tech: ["FastAPI", "Next.js", "pgvector", "OpenAI", "RAGAS", "Celery", "Redis", "MinIO", "Docker"],
+    url: "https://knowledge.samueloziegbe.com",
+    repoUrl: "https://github.com/sammyyOzz/enterprise-knowledge-app",
+    large: true,
+    videos: [],
+    images: [enterpriseKnowledgeEval, enterpriseKnowledgeIngestion],
+  },
   {
     name: "AI Chess Tutor",
     kind: "Personal project · AI",
@@ -199,9 +230,11 @@ export const projects: Project[] = [
     ],
     tech: ["LangGraph", "OpenAI", "Stockfish", "Whisper", "FastAPI", "React", "Redis", "PostgreSQL", "LangSmith"],
     url: "https://www.thechesstutor.com/",
+    repoUrl: "https://github.com/sammyyOzz/chess-ai-tutor",
     articleUrl:
       "https://dev.to/sammyyozz/i-built-an-ai-chess-tutor-inspired-by-wizards-chess-heres-how-it-works-5gbd",
     videos: [],
+    large: true,
     images: [chessTutorHero, chessTutorVoiceMode],
   },
   {
@@ -210,11 +243,11 @@ export const projects: Project[] = [
     description:
       "Create presentations from scratch, from templates, or from a single prompt, then refine them conversationally and record yourself presenting.",
     highlights: [
-      "Streaming generation: ~50% faster perceived speed",
+      "Streaming generation: 200% faster perceived speed",
       "Conversational editing with OpenAI + LangChain",
       "Text-to-speech audiobook export via ElevenLabs",
     ],
-    tech: ["OpenAI", "LangChain", "LangSmith", "React", "TypeScript", "AWS"],
+    tech: ["OpenAI", "LangChain", "LangSmith", "React", "TypeScript", "Azure"],
     url: oneDocRebrand.url,
     rebrand: oneDocRebrand,
     videos: ["/onedoc-screen-recording.mp4"],
@@ -236,6 +269,15 @@ export const projects: Project[] = [
     images: [myrkleLanding, myrkleSelectProvider, myrkleWallet, myrkleTxn, myrkleTerminal, myrkleExchange, myrkleSettings],
   },
 ];
+
+/** A side project still being explored; shown as a small "on the workbench" note. */
+export const nowBuilding = {
+  name: "GamePilot",
+  subtitle: "Development Intelligence",
+  description:
+    "An AI assistant that understands an entire Unity game: its architecture, its dependencies and its development history. A Unity Editor package and a local agent parse the code with Roslyn into a project graph the assistant can search and reason over. Early days, and I'm happy to talk about it.",
+  tech: ["Next.js", "FastAPI", "C#", "Roslyn", "PostgreSQL", "pgvector", "LangGraph", "WebSockets"],
+};
 
 export type ArchivedProject = { name: string; kind: string; description: string; url?: string };
 

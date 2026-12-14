@@ -66,7 +66,7 @@ function HeroSection() {
 
             <Reveal delay={0.15}>
               <Text mt={4} fontSize={{ base: "md", md: "xl" }} color="fg.muted" maxW="2xl" lineHeight="1.65">
-                I&apos;ve been building for the web since 2018. Lately that means AI features people actually use: search over company data, assistants that cite their sources, and the interfaces around them.
+                I&apos;ve been building for the web since 2018. Lately that means AI features people actually use: search over company data, assistants that cite their sources, the evaluations that show they can be trusted, and the interfaces around them.
               </Text>
               <Text mt={3} fontSize={{ base: "md", md: "lg" }} color="fg.subtle" maxW="2xl" lineHeight="1.65">
                 I also built an AI chess tutor for fun, which explains the board.

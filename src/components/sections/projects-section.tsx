@@ -10,7 +10,7 @@ function ProjectsSection() {
         <SectionHeading
           eyebrow="selected work"
           title="Things I've built"
-          description="Three projects I'm proud of: an AI tutor I built for fun, an AI presentation platform, and a hub for the XRP Ledger."
+          description="Four projects I'm proud of: a document assistant built to be measured, an AI chess tutor I built for fun, an AI presentation platform, and a hub for the XRP Ledger."
         />
         <ListProjects />
       </Container>

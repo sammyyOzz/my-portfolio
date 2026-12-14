@@ -126,6 +126,11 @@ function ProjectCard({ project, large = false }: ProjectCardProps) {
                 {project.rebrand ? `Visit ${project.rebrand.name}` : "Live site"} ↗
               </Link>
             )}
+            {project.repoUrl && (
+              <Link href={project.repoUrl} isExternal color="fg" _hover={{ color: "accent" }} onClick={(e) => e.stopPropagation()}>
+                Source code ↗
+              </Link>
+            )}
             {project.articleUrl && (
               <Link href={project.articleUrl} isExternal color="fg" _hover={{ color: "accent" }} onClick={(e) => e.stopPropagation()}>
                 Read the write-up ↗
